@@ -2853,3 +2853,107 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/*--------------------------------------------------------------
+# Services - Table, Lists and Media
+--------------------------------------------------------------*/
+.services .services-extra {
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.services .services-subtitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.services .services-extra h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.services .services-table {
+  width: 100%;
+  border-collapse: collapse;
+  caption-side: bottom;
+}
+
+.services .services-table caption {
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  font-size: 0.9rem;
+  padding-top: 0.75rem;
+}
+
+.services .services-table th,
+.services .services-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.services .services-table thead th {
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
+  font-weight: 600;
+}
+
+.services .services-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+}
+
+.services .services-table td:last-child {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.services .services-extra ul,
+.services .services-extra ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+.services .services-extra li {
+  padding: 0.25rem 0;
+}
+
+.services .services-extra li::marker {
+  color: var(--accent-color);
+}
+
+.services .services-media {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.services .ratio iframe {
+  border: 0;
+  border-radius: 8px;
+}
+
+.services .services-audio {
+  width: 100%;
+  max-width: 480px;
+}
+
+@media (max-width: 576px) {
+  .services .services-extra {
+    padding: 1.25rem;
+  }
+
+  .services .services-table {
+    font-size: 0.85rem;
+  }
+
+  .services .services-table th,
+  .services .services-table td {
+    padding: 0.6rem 0.5rem;
+  }
+
+  .services .services-table td:last-child {
+    white-space: normal;
+  }
+}
