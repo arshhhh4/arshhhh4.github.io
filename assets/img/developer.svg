@@ -32,6 +32,6 @@
   <rect x="260" y="392" width="80" height="8" rx="4" fill="#1f2a37"/>
 
   <!-- Code bracket badge -->
-  <circle cx="110" cy="100" r="52" fill="#2563eb"/>
+  <circle cx="110" cy="100" r="52" fill="#0d9488"/>
   <text x="110" y="118" text-anchor="middle" font-family="Consolas, monospace" font-size="46" font-weight="700" fill="#ffffff">&lt;/&gt;</text>
 </svg>
