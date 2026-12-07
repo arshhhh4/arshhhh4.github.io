@@ -97,7 +97,7 @@
                 </div>
               </div>
 
-              <ul class="xp-info">
+              <ul class="xp-info" aria-live="polite">
                 <li>
                   <span class="xp-info-label"><i class="bi bi-stars" aria-hidden="true"></i> Total XP</span>
                   <strong class="xp-info-value" id="total-xp">105 XP</strong>
@@ -114,13 +114,13 @@
 
               <div class="xp-progress">
                 <div class="xp-progress-header">
-                  <span>Progress to Level 3</span>
+                  <span id="xp-progress-label">Progress to Level 3</span>
                   <span id="xp-progress-text">105 / 150 XP</span>
                 </div>
                 <div class="xp-progress-track" role="progressbar" aria-label="Experience progress to the next level" aria-valuemin="50" aria-valuemax="150" aria-valuenow="105">
                   <div class="xp-progress-fill" id="xp-progress-fill" style="width: 55%;"></div>
                 </div>
-                <p class="xp-progress-note"><span id="xp-progress-percent">55%</span> of Level 2 completed &middot; 45 XP to go</p>
+                <p class="xp-progress-note" id="xp-progress-note">55% of Level 2 completed &middot; 45 XP to go</p>
               </div>
             </div>
 
@@ -153,22 +153,22 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
+                  <tr data-level="1">
                     <td>1</td>
                     <td>0&ndash;49</td>
                     <td>Beginner</td>
                   </tr>
-                  <tr class="current-level">
+                  <tr data-level="2" class="current-level">
                     <td>2</td>
                     <td>50&ndash;149</td>
                     <td>Trainee</td>
                   </tr>
-                  <tr>
+                  <tr data-level="3">
                     <td>3</td>
                     <td>150&ndash;299</td>
                     <td>Specialist</td>
                   </tr>
-                  <tr>
+                  <tr data-level="4">
                     <td>4</td>
                     <td>&ge;300</td>
                     <td>Professional</td>
@@ -182,116 +182,40 @@
           <!-- Skill Kanban Board -->
           <div class="kanban">
             <div class="kanban-header">
-              <h3>Skill Kanban Board</h3>
-              <p>Skills grouped by status. XP is earned when a skill is completed.</p>
+              <div>
+                <h3>Skill Kanban Board</h3>
+                <p>Use &ldquo;Move to&rdquo; on a card to change its status. XP is earned only for completed skills, and your progress is saved in this browser.</p>
+              </div>
+              <button type="button" id="reset-progress" class="btn btn-reset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
             </div>
+
+            <noscript>
+              <p class="kanban-noscript">Turn on JavaScript to see and manage the skill cards.</p>
+            </noscript>
 
             <div class="kanban-board">
               <div class="kanban-column column-planned" data-status="planned">
                 <div class="kanban-column-header">
                   <h3><i class="bi bi-calendar3" aria-hidden="true"></i> Planned</h3>
-                  <span class="kanban-count">2 skills</span>
+                  <span class="kanban-count" id="count-planned">0 skills</span>
                 </div>
-                <div class="kanban-cards">
-                  <article class="skill-card" data-status="planned" data-xp="60">
-                    <div class="skill-card-top">
-                      <i class="bi bi-filetype-tsx skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">TypeScript</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-planned">Planned</span>
-                      <span class="skill-xp">60 XP</span>
-                    </div>
-                  </article>
-                  <article class="skill-card" data-status="planned" data-xp="80">
-                    <div class="skill-card-top">
-                      <i class="bi bi-boxes skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">React Framework</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-planned">Planned</span>
-                      <span class="skill-xp">80 XP</span>
-                    </div>
-                  </article>
-                </div>
+                <div class="kanban-cards" id="cards-planned" aria-live="polite"></div>
               </div>
 
               <div class="kanban-column column-progress" data-status="progress">
                 <div class="kanban-column-header">
                   <h3><i class="bi bi-arrow-repeat" aria-hidden="true"></i> In Progress</h3>
-                  <span class="kanban-count">3 skills</span>
+                  <span class="kanban-count" id="count-progress">0 skills</span>
                 </div>
-                <div class="kanban-cards">
-                  <article class="skill-card" data-status="progress" data-xp="50">
-                    <div class="skill-card-top">
-                      <i class="bi bi-braces skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">JavaScript DOM</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-progress">In Progress</span>
-                      <span class="skill-xp">50 XP</span>
-                    </div>
-                  </article>
-                  <article class="skill-card" data-status="progress" data-xp="70">
-                    <div class="skill-card-top">
-                      <i class="bi bi-server skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">Node.js &amp; Express</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-progress">In Progress</span>
-                      <span class="skill-xp">70 XP</span>
-                    </div>
-                  </article>
-                  <article class="skill-card" data-status="progress" data-xp="40">
-                    <div class="skill-card-top">
-                      <i class="bi bi-phone skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">Responsive Design</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-progress">In Progress</span>
-                      <span class="skill-xp">40 XP</span>
-                    </div>
-                  </article>
-                </div>
+                <div class="kanban-cards" id="cards-progress" aria-live="polite"></div>
               </div>
 
               <div class="kanban-column column-completed" data-status="completed">
                 <div class="kanban-column-header">
                   <h3><i class="bi bi-check2-circle" aria-hidden="true"></i> Completed</h3>
-                  <span class="kanban-count">3 skills</span>
+                  <span class="kanban-count" id="count-completed">0 skills</span>
                 </div>
-                <div class="kanban-cards">
-                  <article class="skill-card" data-status="completed" data-xp="30">
-                    <div class="skill-card-top">
-                      <i class="bi bi-filetype-html skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">HTML Structure</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-completed">Completed</span>
-                      <span class="skill-xp">30 XP</span>
-                    </div>
-                  </article>
-                  <article class="skill-card" data-status="completed" data-xp="40">
-                    <div class="skill-card-top">
-                      <i class="bi bi-palette skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">CSS Layout</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-completed">Completed</span>
-                      <span class="skill-xp">40 XP</span>
-                    </div>
-                  </article>
-                  <article class="skill-card" data-status="completed" data-xp="35">
-                    <div class="skill-card-top">
-                      <i class="bi bi-git skill-card-icon" aria-hidden="true"></i>
-                      <h4 class="skill-card-name">Git &amp; GitHub</h4>
-                    </div>
-                    <div class="skill-card-meta">
-                      <span class="skill-status status-completed">Completed</span>
-                      <span class="skill-xp">35 XP</span>
-                    </div>
-                  </article>
-                </div>
+                <div class="kanban-cards" id="cards-completed" aria-live="polite"></div>
               </div>
             </div>
           </div><!-- End Skill Kanban Board -->

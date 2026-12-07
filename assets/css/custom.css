@@ -1405,3 +1405,127 @@ main p a:hover,
   color: var(--contrast-color);
   background: var(--accent-color);
 }
+
+/*--------------------------------------------------------------
+# 9. Interactive progress module (Laboratory Work 12)
+--------------------------------------------------------------*/
+.progress-module .kanban-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-module .kanban-header p {
+  margin-bottom: 0;
+}
+
+.progress-module .btn-reset {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  padding: 0.55rem 1rem;
+  background: transparent;
+  color: var(--accent-color);
+}
+
+.progress-module .kanban-noscript {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px dashed #f87171;
+  color: #fca5a5;
+}
+
+/* Empty column placeholder */
+.progress-module .kanban-cards {
+  min-height: 4rem;
+}
+
+.progress-module .kanban-cards:empty::before {
+  content: "No skills here yet";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+  border: 1px dashed color-mix(in srgb, var(--column-color), transparent 50%);
+  border-radius: 12px;
+}
+
+/* "Move to" status selector on each card */
+.progress-module .skill-move {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.progress-module .skill-select {
+  flex: 1;
+  min-width: 0;
+  max-width: 9.5rem;
+  padding: 0.3rem 1.6rem 0.3rem 0.6rem;
+  font-family: var(--default-font);
+  font-size: 0.8rem;
+  color: var(--heading-color);
+  background-color: var(--surface-color);
+  background-image: linear-gradient(45deg, transparent 50%, var(--card-color) 50%),
+    linear-gradient(135deg, var(--card-color) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid color-mix(in srgb, var(--card-color), transparent 50%);
+  border-radius: 8px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.progress-module .skill-select:hover {
+  border-color: var(--card-color);
+}
+
+.progress-module .skill-select:focus-visible {
+  outline: 2px solid var(--card-color);
+  outline-offset: 2px;
+}
+
+/* Animation for the card that was just moved to another column */
+.progress-module .skill-card.just-moved {
+  animation: card-in 0.5s ease;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    box-shadow: 0 0 0 3px var(--card-color);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Level 4: full bar in a gold gradient */
+.progress-module .xp-progress-track.is-max .xp-progress-fill {
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+}
+
+@media (max-width: 576px) {
+  .progress-module .kanban-header {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-module .skill-card.just-moved {
+    animation: none;
+  }
+}

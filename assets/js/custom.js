@@ -230,3 +230,297 @@
 
   updateForm();
 })();
+
+/**
+ * Laboratory Work 12: interactive skill progress module (progress.html).
+ * Skill cards are generated from an array, statuses can be changed,
+ * XP / level / rank / progress bar / statistics are recalculated automatically
+ * and the statuses are saved in Local Storage.
+ */
+(function () {
+  "use strict";
+
+  const board = document.querySelector(".progress-module .kanban-board");
+  if (!board) return; // the module exists only on progress.html
+
+  const STORAGE_KEY = "arshCvSkillProgress";
+
+  // The three statuses: value stored in the data, CSS/column key and column element id
+  const STATUSES = [
+    { name: "Planned", key: "planned" },
+    { name: "In Progress", key: "progress" },
+    { name: "Completed", key: "completed" },
+  ];
+
+  // Initial skills (same as Laboratory Work 10): total 405 XP
+  const INITIAL_SKILLS = [
+    { id: "typescript", name: "TypeScript", icon: "bi-filetype-tsx", status: "Planned", xp: 60 },
+    { id: "react", name: "React Framework", icon: "bi-boxes", status: "Planned", xp: 80 },
+    { id: "js-dom", name: "JavaScript DOM", icon: "bi-braces", status: "In Progress", xp: 50 },
+    { id: "node", name: "Node.js & Express", icon: "bi-server", status: "In Progress", xp: 70 },
+    { id: "responsive", name: "Responsive Design", icon: "bi-phone", status: "In Progress", xp: 40 },
+    { id: "html", name: "HTML Structure", icon: "bi-filetype-html", status: "Completed", xp: 30 },
+    { id: "css", name: "CSS Layout", icon: "bi-palette", status: "Completed", xp: 40 },
+    { id: "git", name: "Git & GitHub", icon: "bi-git", status: "Completed", xp: 35 },
+  ];
+
+  // Level and rank system: "next" is the XP needed for the next level
+  const LEVELS = [
+    { level: 1, min: 0, next: 50, rank: "Beginner" },
+    { level: 2, min: 50, next: 150, rank: "Trainee" },
+    { level: 3, min: 150, next: 300, rank: "Specialist" },
+    { level: 4, min: 300, next: null, rank: "Professional" },
+  ];
+
+  let skills = loadSkills();
+
+  /* ---------- Local Storage ---------- */
+
+  // Returns a fresh copy of the initial skills (so resetting never changes the original array)
+  function getInitialSkills() {
+    return INITIAL_SKILLS.map((skill) => ({ ...skill }));
+  }
+
+  // Loads saved statuses; falls back to the initial data if nothing valid is saved
+  function loadSkills() {
+    const result = getInitialSkills();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved || typeof saved !== "object") return result;
+
+      for (const skill of result) {
+        const savedStatus = saved[skill.id];
+        if (STATUSES.some((status) => status.name === savedStatus)) {
+          skill.status = savedStatus;
+        }
+      }
+    } catch (error) {
+      // Local Storage blocked or data corrupted: use the initial states
+    }
+
+    return result;
+  }
+
+  // Saves only what changes: { skillId: status }
+  function saveSkills() {
+    const statuses = {};
+    skills.forEach((skill) => {
+      statuses[skill.id] = skill.status;
+    });
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+    } catch (error) {
+      // Saving is not possible (e.g. private mode); the module still works
+    }
+  }
+
+  /* ---------- Rendering the cards ---------- */
+
+  function getStatus(name) {
+    return STATUSES.find((status) => status.name === name);
+  }
+
+  // Creates one skill card element from a skill object
+  function createSkillCard(skill) {
+    const status = getStatus(skill.status);
+
+    const card = document.createElement("article");
+    card.className = "skill-card";
+    card.dataset.status = status.key;
+    card.dataset.xp = skill.xp;
+
+    const top = document.createElement("div");
+    top.className = "skill-card-top";
+
+    const icon = document.createElement("i");
+    icon.className = "bi " + skill.icon + " skill-card-icon";
+    icon.setAttribute("aria-hidden", "true");
+
+    const name = document.createElement("h4");
+    name.className = "skill-card-name";
+    name.textContent = skill.name;
+
+    top.append(icon, name);
+
+    const meta = document.createElement("div");
+    meta.className = "skill-card-meta";
+
+    const badge = document.createElement("span");
+    badge.className = "skill-status status-" + status.key;
+    badge.textContent = status.name;
+
+    const xp = document.createElement("span");
+    xp.className = "skill-xp";
+    xp.textContent = skill.xp + " XP";
+
+    meta.append(badge, xp);
+
+    // Status selector: lets the user move the card to any of the 3 statuses
+    const control = document.createElement("label");
+    control.className = "skill-move";
+
+    const controlText = document.createElement("span");
+    controlText.textContent = "Move to";
+
+    const select = document.createElement("select");
+    select.className = "skill-select";
+    select.setAttribute("aria-label", "Change status of " + skill.name);
+
+    STATUSES.forEach((option) => {
+      const element = document.createElement("option");
+      element.value = option.name;
+      element.textContent = option.name;
+      element.selected = option.name === skill.status;
+      select.appendChild(element);
+    });
+
+    select.addEventListener("change", () => changeSkillStatus(skill.id, select.value));
+
+    control.append(controlText, select);
+    card.append(top, meta, control);
+    return card;
+  }
+
+  // Clears the 3 columns and places every card in the column of its status
+  function renderBoard(movedId) {
+    STATUSES.forEach((status) => {
+      const column = document.getElementById("cards-" + status.key);
+      const columnSkills = skills.filter((skill) => skill.status === status.name);
+
+      column.replaceChildren(
+        ...columnSkills.map((skill) => {
+          const card = createSkillCard(skill);
+          if (skill.id === movedId) card.classList.add("just-moved"); // short highlight animation
+          return card;
+        })
+      );
+
+      const count = columnSkills.length;
+      document.getElementById("count-" + status.key).textContent =
+        count + (count === 1 ? " skill" : " skills");
+    });
+  }
+
+  /* ---------- Calculations ---------- */
+
+  // Total XP = sum of XP of completed skills only
+  function calculateTotalXp() {
+    return skills
+      .filter((skill) => skill.status === "Completed")
+      .reduce((sum, skill) => sum + skill.xp, 0);
+  }
+
+  // Finds the level for an XP value (the last level whose minimum is reached)
+  function getLevelInfo(totalXp) {
+    let current = LEVELS[0];
+    for (const level of LEVELS) {
+      if (totalXp >= level.min) current = level;
+    }
+    return current;
+  }
+
+  // Progress from the start of the current level to the next level, in percent
+  function calculateLevelProgress(totalXp, levelInfo) {
+    if (levelInfo.next === null) return 100; // Level 4: maximum progress
+    const percent = ((totalXp - levelInfo.min) / (levelInfo.next - levelInfo.min)) * 100;
+    return Math.round(percent);
+  }
+
+  /* ---------- Updating the page ---------- */
+
+  function updateXpInfo(totalXp, levelInfo) {
+    document.getElementById("total-xp").textContent = totalXp + " XP";
+    document.getElementById("level").textContent = "Level " + levelInfo.level;
+    document.getElementById("rank").textContent = levelInfo.rank;
+
+    // Highlight the current level in the Levels and Ranks table
+    document.querySelectorAll(".levels-table tr[data-level]").forEach((row) => {
+      row.classList.toggle("current-level", Number(row.dataset.level) === levelInfo.level);
+    });
+  }
+
+  function updateProgressBar(totalXp, levelInfo) {
+    const percent = calculateLevelProgress(totalXp, levelInfo);
+    const fill = document.getElementById("xp-progress-fill");
+    const track = fill.parentElement;
+    const label = document.getElementById("xp-progress-label");
+    const text = document.getElementById("xp-progress-text");
+    const note = document.getElementById("xp-progress-note");
+
+    fill.style.width = percent + "%";
+    track.classList.toggle("is-max", levelInfo.next === null);
+
+    if (levelInfo.next === null) {
+      label.textContent = "Maximum level reached";
+      text.textContent = totalXp + " XP";
+      note.textContent = "100% - Level " + levelInfo.level + " (" + levelInfo.rank + ") reached";
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", "100");
+    } else {
+      label.textContent = "Progress to Level " + (levelInfo.level + 1);
+      text.textContent = totalXp + " / " + levelInfo.next + " XP";
+      note.textContent =
+        percent + "% of Level " + levelInfo.level + " completed · " +
+        (levelInfo.next - totalXp) + " XP to go";
+      track.setAttribute("aria-valuemin", String(levelInfo.min));
+      track.setAttribute("aria-valuemax", String(levelInfo.next));
+      track.setAttribute("aria-valuenow", String(totalXp));
+    }
+  }
+
+  function updateStatistics() {
+    const total = skills.length;
+    const completed = skills.filter((skill) => skill.status === "Completed").length;
+    const rate = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    document.getElementById("stat-total").textContent = total;
+    document.getElementById("stat-completed").textContent = completed;
+    document.getElementById("stat-rate").textContent = rate + "%";
+  }
+
+  // Recalculates and redraws everything that depends on the skill statuses
+  function updateModule(movedId) {
+    const totalXp = calculateTotalXp();
+    const levelInfo = getLevelInfo(totalXp);
+
+    renderBoard(movedId);
+    updateXpInfo(totalXp, levelInfo);
+    updateProgressBar(totalXp, levelInfo);
+    updateStatistics();
+  }
+
+  /* ---------- User actions ---------- */
+
+  function changeSkillStatus(skillId, newStatus) {
+    const skill = skills.find((item) => item.id === skillId);
+    if (!skill || !getStatus(newStatus) || skill.status === newStatus) return;
+
+    skill.status = newStatus;
+    saveSkills();
+    updateModule(skill.id);
+
+    // Keep keyboard focus on the moved card's selector
+    const select = board.querySelector(
+      'select[aria-label="Change status of ' + skill.name + '"]'
+    );
+    if (select) select.focus();
+  }
+
+  function resetProgress() {
+    skills = getInitialSkills();
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      // ignore
+    }
+    updateModule();
+  }
+
+  const resetButton = document.getElementById("reset-progress");
+  if (resetButton) resetButton.addEventListener("click", resetProgress);
+
+  updateModule();
+})();
