@@ -1,0 +1,657 @@
+/*--------------------------------------------------------------
+# Custom styles - Arsh Singh CV (Laboratory Work 9)
+# Loaded after main.css, so these rules override the template.
+--------------------------------------------------------------*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+/*--------------------------------------------------------------
+# 0. Theme variables (new fonts and accent colour)
+--------------------------------------------------------------*/
+:root {
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --heading-font: "Space Grotesk", "Inter", sans-serif;
+  --nav-font: "Space Grotesk", "Inter", sans-serif;
+  --mono-font: "JetBrains Mono", Consolas, monospace;
+
+  --background-color: #0e171c;
+  --surface-color: #15232b;
+  --default-color: #dbe7ec;
+  --heading-color: #f4fbfa;
+  --accent-color: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --contrast-color: #052e2a; /* dark text on the light teal accent */
+  --border-color: rgba(219, 231, 236, 0.1);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  --nav-color: #dbe7ec;
+  --nav-hover-color: #2dd4bf;
+  --nav-mobile-background-color: #15232b;
+  --nav-dropdown-hover-color: #2dd4bf;
+}
+
+/*--------------------------------------------------------------
+# 1. Typography (task 2)
+--------------------------------------------------------------*/
+body {
+  font-family: var(--default-font);
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--heading-color);
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+h5 {
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-color);
+}
+
+h6 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+p {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--default-color), transparent 8%);
+  margin-bottom: 1.1rem;
+}
+
+/* Section titles: bold heading with an accent bar below */
+.section-title h2 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.section-title h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 0.9rem auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-color), #38bdf8);
+}
+
+.section-title p {
+  font-size: 1.1rem;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+/* Small "code style" labels */
+.about .intro-content .eyebrow {
+  font-family: var(--mono-font);
+  color: var(--accent-color);
+  letter-spacing: 0.08em;
+}
+
+.about .intro-content .eyebrow::before {
+  content: "// ";
+}
+
+.about .intro-content .headline {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+}
+
+.hero .hero-content h2 {
+  font-weight: 500;
+}
+
+/*--------------------------------------------------------------
+# 2. Buttons and links (task 3)
+--------------------------------------------------------------*/
+.btn,
+.hero .hero-actions .btn,
+.about .intro-content .cta-group .btn-ghost {
+  font-family: var(--mono-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent-color), transparent 65%);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary,
+.hero .hero-actions .btn.btn-primary {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  border-color: var(--accent-color);
+}
+
+.btn-outline,
+.hero .hero-actions .btn.btn-outline,
+.about .intro-content .cta-group .btn-ghost {
+  background: transparent;
+  color: var(--accent-color);
+}
+
+.btn:hover,
+.btn:focus-visible,
+.hero .hero-actions .btn.btn-primary:hover,
+.hero .hero-actions .btn.btn-outline:hover,
+.about .intro-content .cta-group .btn-ghost:hover,
+.about .intro-content .cta-group .btn-ghost:focus-visible {
+  background: #5eead4;
+  border-color: #5eead4;
+  color: var(--contrast-color);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent-color), transparent 45%);
+}
+
+.btn:active,
+.hero .hero-actions .btn.btn-primary:active,
+.hero .hero-actions .btn.btn-outline:active,
+.about .intro-content .cta-group .btn-ghost:active {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--contrast-color);
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* Links */
+a {
+  color: var(--accent-color);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a:hover {
+  color: #99f6e4;
+}
+
+a:focus-visible {
+  outline: 2px dashed var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Text links inside content get an animated underline */
+main p a,
+.footer .credits a,
+.about .intro-content .cta-group .link-underline {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-color), transparent 55%);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+main p a:hover,
+.footer .credits a:hover,
+.about .intro-content .cta-group .link-underline:hover {
+  text-decoration-color: currentColor;
+}
+
+.about .intro-content .cta-group .link-underline::after {
+  display: none;
+}
+
+/*--------------------------------------------------------------
+# 3. Spacing and content blocks (task 4)
+--------------------------------------------------------------*/
+.about.section,
+.skills.section,
+.resume.section,
+.portfolio.section {
+  padding: 90px 0 100px;
+}
+
+.about.section {
+  padding-bottom: 40px;
+}
+
+.skills.section {
+  padding-top: 40px;
+}
+
+.about .section-title,
+.skills .section-title,
+.resume .section-title,
+.portfolio .section-title {
+  padding-bottom: 48px;
+}
+
+/* About */
+.about .intro-content {
+  padding: 2.5rem 2.75rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.about .intro-content .cta-group {
+  margin-top: 2rem;
+}
+
+.about .profile-figure .profile-photo {
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+.skills .row.g-4 {
+  --bs-gutter-x: 2rem;
+  --bs-gutter-y: 2rem;
+}
+
+.skills .skill-box {
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-color);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+.skills .skill-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.skills .skill-box p {
+  flex-grow: 1;
+  opacity: 0.8;
+  margin-bottom: 1.25rem;
+}
+
+/* Resume */
+.resume .row {
+  --bs-gutter-x: 2.5rem;
+}
+
+.resume .resume-item {
+  padding: 2.25rem 2rem 1.5rem;
+  margin-bottom: 2.5rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.resume .resume-item .resume-title {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.resume .resume-item .resume-content {
+  padding-left: 1.75rem;
+  margin-left: 0.5rem;
+  border-left: 2px dashed color-mix(in srgb, var(--accent-color), transparent 60%);
+}
+
+.resume .resume-item article {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: color-mix(in srgb, var(--background-color), transparent 40%);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.resume .resume-item article::before {
+  left: -2.55rem;
+  top: 1.5rem;
+  background: var(--accent-color);
+  border-color: var(--surface-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+.resume .resume-item article h5 {
+  margin: 0.25rem 0 0.75rem;
+  border-radius: 6px;
+}
+
+/* Portfolio */
+.portfolio .portfolio-filters {
+  margin-bottom: 48px;
+}
+
+.portfolio .isotope-container {
+  --bs-gutter-x: 2.5rem;
+}
+
+.portfolio .portfolio-card {
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+.portfolio .portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 50%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.portfolio .portfolio-card .portfolio-img {
+  padding: 1rem 1rem 0;
+}
+
+.portfolio .portfolio-card .portfolio-img img {
+  border-radius: 10px;
+}
+
+.portfolio .portfolio-card .portfolio-info {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.portfolio .portfolio-card .portfolio-info p {
+  margin-bottom: 1rem;
+}
+
+/*--------------------------------------------------------------
+# 4. Restyled components (task 5)
+--------------------------------------------------------------*/
+/* Component 1: header / navigation bar */
+.header {
+  --background-color: rgba(14, 23, 28, 0.85);
+  border-bottom: 2px solid color-mix(in srgb, var(--accent-color), transparent 70%);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  padding: 12px 0;
+}
+
+.scrolled .header {
+  --background-color: rgba(14, 23, 28, 0.95);
+}
+
+@media (min-width: 1200px) {
+  /* blur only on desktop: backdrop-filter would trap the fixed mobile menu inside the header */
+  .header {
+    backdrop-filter: blur(10px);
+  }
+
+  .navmenu>ul>li {
+    padding: 10px 6px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+
+  .navmenu>ul>li>a:before {
+    display: none;
+  }
+
+  .navmenu li:hover>a {
+    color: var(--accent-color);
+    border-color: color-mix(in srgb, var(--accent-color), transparent 60%);
+  }
+
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+
+  .navmenu li:hover>a.active {
+    color: var(--contrast-color);
+  }
+}
+
+@media (max-width: 1199px) {
+  .navmenu ul {
+    border: 1px solid color-mix(in srgb, var(--accent-color), transparent 60%);
+    border-radius: 16px;
+  }
+
+  .mobile-nav-toggle {
+    color: var(--accent-color);
+  }
+}
+
+/* Component 2: progress bars (Skills and Resume) */
+.skills .skill-box .progress,
+.resume .skill-item .progress {
+  height: 12px;
+  padding: 2px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 92%);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.skills .skill-box .progress .progress-bar,
+.resume .skill-item .progress .progress-bar {
+  border-radius: 2px;
+  background-color: var(--accent-color);
+  background-image: repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.18) 0 8px,
+      transparent 8px 16px),
+    linear-gradient(90deg, var(--accent-strong), #38bdf8);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-color), transparent 50%);
+}
+
+.resume .skill-item .progress .progress-bar {
+  overflow: visible; /* Bootstrap clips the percentage label otherwise */
+}
+
+.resume .skill-item .progress .progress-bar::after {
+  font-family: var(--mono-font);
+  top: -1.9rem;
+}
+
+/* Component 3: back to top button */
+.scroll-top {
+  width: 48px;
+  height: 48px;
+  right: 20px;
+  border-radius: 12px;
+  background-color: var(--surface-color);
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.scroll-top i {
+  color: var(--accent-color);
+}
+
+.scroll-top:hover {
+  background-color: var(--accent-color);
+}
+
+.scroll-top:hover i {
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  bottom: 20px;
+}
+
+/*--------------------------------------------------------------
+# 5. Lab 8 lists and table (complementary task)
+--------------------------------------------------------------*/
+/* Unordered list: custom ">" markers made with ::before */
+.services .services-extra ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services .services-extra ul>li {
+  position: relative;
+  padding: 0.4rem 0 0.4rem 1.75rem;
+}
+
+.services .services-extra ul>li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  font-family: var(--mono-font);
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+/* Nested list: smaller, indented, dashed guide line and different marker */
+.services .services-extra ul ul {
+  margin: 0.4rem 0 0.2rem 0.25rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px dashed color-mix(in srgb, #38bdf8, transparent 50%);
+}
+
+.services .services-extra ul ul>li {
+  font-size: 0.92rem;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  padding: 0.2rem 0 0.2rem 1.4rem;
+}
+
+.services .services-extra ul ul>li::before {
+  content: "-";
+  top: 0.2rem;
+  color: #38bdf8;
+}
+
+/* Ordered list: numbered badges made with a CSS counter */
+.services .services-extra ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: stage;
+}
+
+.services .services-extra ol>li {
+  position: relative;
+  counter-increment: stage;
+  padding: 0.55rem 0 0.55rem 3.25rem;
+  min-height: 2.6rem;
+}
+
+.services .services-extra ol>li::before {
+  content: counter(stage, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border-radius: 8px;
+}
+
+.services .services-extra ol>li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 2.6rem;
+  bottom: -0.35rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+/* Table */
+.services .services-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.services .services-table th,
+.services .services-table td {
+  padding: 0.9rem 1.1rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.services .services-table thead th {
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--contrast-color);
+  background: transparent;
+  border-bottom: 3px solid var(--accent-strong);
+}
+
+.services .services-table thead tr {
+  background: linear-gradient(90deg, var(--accent-color), #38bdf8);
+}
+
+.services .services-table tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--default-color), transparent 95%);
+}
+
+.services .services-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.services .services-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+.services .services-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.services .services-table td:last-child {
+  color: var(--accent-color);
+}
+
+@media (max-width: 576px) {
+  .about .intro-content {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .resume .resume-item {
+    padding: 1.75rem 1.25rem 1rem;
+  }
+
+  .resume .resume-item article {
+    padding: 1rem 1.1rem;
+  }
+
+  .services .services-table th,
+  .services .services-table td {
+    padding: 0.6rem 0.5rem;
+  }
+}
