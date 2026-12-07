@@ -1216,3 +1216,192 @@ main p a:hover,
     animation: none;
   }
 }
+
+/*--------------------------------------------------------------
+# 8. Contact section and form (Laboratory Work 11)
+--------------------------------------------------------------*/
+/* main.css uses --contrast-color for these, which is dark in this theme */
+.contact .info-box h3,
+.contact .info-item .content h4 {
+  color: var(--heading-color);
+}
+
+.contact .info-item .icon-box {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 88%);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 60%);
+}
+
+.contact .info-item .icon-box i {
+  color: var(--accent-color);
+}
+
+.contact .info-item:hover .icon-box i {
+  color: var(--contrast-color);
+}
+
+.contact .info-box,
+.contact .contact-form {
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.contact .contact-form h3 {
+  font-size: 1.75rem;
+}
+
+.contact .contact-form .form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--heading-color);
+}
+
+.contact .required-mark {
+  color: #f87171;
+}
+
+.contact .contact-form .form-control {
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  background-color: color-mix(in srgb, var(--background-color), transparent 30%);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact .contact-form .form-control:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 75%);
+  background-color: color-mix(in srgb, var(--background-color), transparent 30%);
+  color: var(--default-color);
+}
+
+/* Validation states: red outline + message for errors, teal outline when valid */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #f87171;
+  background-image: none;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+}
+
+.contact .contact-form .form-control.is-valid {
+  border-color: var(--accent-color);
+  background-image: none;
+}
+
+.contact .field-error {
+  min-height: 1.25rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #fca5a5;
+}
+
+.contact .rating-group {
+  padding: 1.25rem 1.25rem 0.5rem;
+  border: 1px dashed color-mix(in srgb, var(--accent-color), transparent 60%);
+  border-radius: 14px;
+}
+
+.contact .rating-group legend {
+  float: none;
+  width: auto;
+  padding: 0 0.5rem;
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+/* Rating labels have different lengths: keep the inputs aligned */
+.contact .rating-field .form-label {
+  line-height: 1.4;
+  min-height: 4.2em; /* room for 3 lines (3 x 1.4), so the three inputs line up */
+  display: flex;
+  align-items: flex-end;
+}
+
+@media (max-width: 767px) {
+  .contact .rating-field .form-label {
+    min-height: 0;
+  }
+}
+
+.contact .form-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+
+.contact .contact-form .btn {
+  border-radius: 8px;
+  padding: 0.8rem 1.6rem;
+  gap: 0.5rem;
+}
+
+.contact .contact-form .btn-submit {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.contact .contact-form .btn-clear {
+  background: transparent;
+  color: var(--accent-color);
+}
+
+.contact .contact-form .btn-submit:hover,
+.contact .contact-form .btn-clear:hover {
+  background: #5eead4;
+  color: var(--contrast-color);
+}
+
+.contact .contact-form .btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--default-color), transparent 88%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 75%);
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Submitted data below the form */
+.contact .form-results {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 50%);
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+}
+
+.contact .form-results h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-color);
+}
+
+.contact .results-list p {
+  margin: 0;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--border-color);
+  overflow-wrap: anywhere;
+}
+
+.contact .results-list .result-label {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.contact .contact-form .results-average {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-family: var(--mono-font);
+  font-weight: 600;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+}
